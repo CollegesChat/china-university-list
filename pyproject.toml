@@ -1,0 +1,13 @@
+[project]
+name = "china-university-list"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+license = "AGPL-3.0-only"
+dependencies = [
+    "cpca>=0.5.5",
+    "loguru>=0.7.3",
+    "niquests>=3.19.1",
+    "pandas>=3.0.3",
+]
