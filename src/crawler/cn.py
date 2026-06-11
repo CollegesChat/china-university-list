@@ -3,11 +3,13 @@ from typing import cast
 
 import niquests
 import pandas as pd
+from loguru import logger
 
 from src.models import CrawlerResult, UniversityRecord
 from src.setting import config
 
 
+@logger.catch
 def normalize_province(name: str) -> str:
     if name.endswith(('省', '市')):
         return name[:-1]
@@ -24,6 +26,7 @@ def normalize_province(name: str) -> str:
     return name
 
 
+@logger.catch
 def get_results() -> CrawlerResult:
     cities = niquests.get(config['crawler']['cn']['cities_json']).json()
     provinces = niquests.get(config['crawler']['cn']['provinces_json']).json()

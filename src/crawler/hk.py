@@ -2,12 +2,14 @@ import re
 from typing import cast
 
 import niquests
+from loguru import logger
 from lxml import etree  # type: ignore
 
 from src.models import CrawlerResult, UniversityRecord
 from src.setting import config
 
 
+@logger.catch
 def get_results():
     html = cast(bytes, niquests.get(config['crawler']['hk']['url']).content)
 

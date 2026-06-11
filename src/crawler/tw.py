@@ -3,11 +3,13 @@ from typing import cast
 
 import niquests
 import pandas as pd
+from loguru import logger
 
 from src.models import CrawlerResult, UniversityRecord
 from src.setting import config
 
 
+@logger.catch
 def get_results() -> CrawlerResult:
     universities = niquests.get(config['crawler']['tw']['url']).content
 
