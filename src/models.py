@@ -1,5 +1,6 @@
 import csv
 import json
+from io import StringIO
 from typing import Literal, NamedTuple, TypedDict
 
 
@@ -9,17 +10,18 @@ class UniversityRecord(NamedTuple):
 
 
 class CrawlerResult(list[UniversityRecord]):
-    def to_csv(self, path: str):
-        with open(path, "w", encoding="utf-8", newline="") as f:
-            writer = csv.writer(f)
-            for x in self:
-                writer.writerow([x.region, x.university])
+    def to_csv_text(self) -> str:
+        buf = StringIO()
 
-    def to_json(self, path: str):
+        writer = csv.writer(buf)
+        for x in self:
+            writer.writerow([x.region, x.university])
+
+        return buf.getvalue()
+
+    def to_json_text(self) -> str:
         data = [[x.region, x.university] for x in self]
-
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False)
+        return json.dumps(data, ensure_ascii=False, separators=(',', ':'))
 
 
 type ConfigMap = dict[str, str]

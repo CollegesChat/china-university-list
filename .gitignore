@@ -3,6 +3,7 @@ __pycache__/
 *.py[codz]
 *$py.class
 .python-version
+output.*
 # C extensions
 *.so
 
