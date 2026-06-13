@@ -4,7 +4,7 @@ from typing import cast
 
 from loguru import logger
 
-from src.models import Config
+from .models import Config
 
 config: Config = cast(
     Config, load(open(Path(__file__).parent.parent / 'config.toml', 'rb'))

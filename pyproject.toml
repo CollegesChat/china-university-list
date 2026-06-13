@@ -12,3 +12,5 @@ dependencies = [
     "pandas>=3.0.3",
     "xlrd>=2.0.2",
 ]
+[tool.setuptools.packages.find]
+where = ["src"]

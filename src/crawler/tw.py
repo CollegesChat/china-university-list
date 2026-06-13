@@ -5,8 +5,8 @@ import niquests
 import pandas as pd
 from loguru import logger
 
-from src.models import CrawlerResult, UniversityRecord
-from src.setting import config
+from ..models import CrawlerResult, UniversityRecord
+from ..setting import config
 
 
 @logger.catch

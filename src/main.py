@@ -5,8 +5,8 @@ from pathlib import Path
 
 from loguru import logger
 
-from src.models import CrawlerResult
-from src.setting import config
+from .models import CrawlerResult
+from .setting import config
 
 data: CrawlerResult = CrawlerResult()
 for region in config['enabled']:
@@ -17,4 +17,4 @@ for region in config['enabled']:
         data.append(record)
 logger.info(f'Crawled {len(data)} records.')
 Path('output.' + config['output']).write_text(data.to_csv_text() if config['output'] == 'csv' else data.to_json_text(), encoding='utf-8')
-logger.success(f'Output to output.{config["output"]} successfully. Date: {date.today()}')
+logger.success(f'Output to output.{config["output"]} successfully. Date: {date.today()}')  # type: ignore

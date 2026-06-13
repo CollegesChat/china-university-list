@@ -5,8 +5,8 @@ import niquests
 from loguru import logger
 from lxml import etree  # type: ignore
 
-from src.models import CrawlerResult, UniversityRecord
-from src.setting import config
+from ..models import CrawlerResult, UniversityRecord
+from ..setting import config
 
 
 @logger.catch
